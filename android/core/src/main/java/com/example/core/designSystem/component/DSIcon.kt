@@ -17,12 +17,19 @@ import com.example.core.designSystem.icon.Search
 import com.example.core.designSystem.theme.DSTheme
 
 /**
- * The overall layout size is determined by [boxSize].
+ * Displays an icon centered inside a box.
  *
- * The icon size inside it is determined by [iconWidth] and [iconHeight].
+ * Use [boxSize] to set the container size and [iconWidth] and [iconHeight] to set the icon size.
+ * Provide [ariaLabel] so accessibility services can describe the icon.
  *
- * [ariaLabel] provides an accessibility description for the icon.
- *
+ * @param modifier Modifier applied to the icon container.
+ * @param icon Vector asset displayed inside the container.
+ * @param boxSize Width and height of the icon container.
+ * @param iconWidth Width of the icon.
+ * @param iconHeight Height of the icon.
+ * @param color Tint applied to the icon.
+ * @param ariaLabel Accessibility description announced for the icon.
+ * @param isLoading Whether to show the skeleton loading appearance.
  */
 @Composable
 fun DSIcon(

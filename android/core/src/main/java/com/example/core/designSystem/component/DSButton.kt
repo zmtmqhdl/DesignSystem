@@ -15,7 +15,6 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -35,7 +34,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.example.core.designSystem.animation.skeletonAnimation
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.theme.DSTheme
@@ -99,13 +97,24 @@ private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
 }
 
 /**
+ * Displays a button that performs an action when tapped.
  *
- * Use [DSButton] to trigger an action.
+ * Use [size] to choose the button's dimensions and text style. [variant] and [colorSet] determine
+ * its background and text colors.
  *
- * Use [size] to choose the button's dimensions and text style, and [variant] with [colorSet] to choose its colors.
+ * Avoid setting the button's size through [modifier]. Choose a [ButtonSize] with [size] instead.
  *
- * Do not set the size through [modifier].
- *
+ * @param modifier Modifier applied to the button container.
+ * @param text Label displayed inside the button.
+ * @param onClick Action invoked when the button is tapped.
+ * @param size Determines the button's height, corner radius, padding, and text style.
+ * @param variant Chooses the filled or weak visual style.
+ * @param colorSet Color set used for the button background and text.
+ * @param enabled Whether the button can be tapped.
+ * @param showLoader Whether to display the animated loader and hide the label. Taps are disabled
+ * while the loader is shown.
+ * @param isLoading Whether to display the skeleton loading appearance and hide the label. Taps are
+ * disabled while loading.
  */
 @Composable
 fun DSButton(
@@ -116,8 +125,6 @@ fun DSButton(
     variant: ButtonVariant = ButtonVariant.FILL,
     colorSet: ColorSet = DSTheme.color.blue,
     enabled: Boolean = true,
-    fillWidth: Boolean = false,
-    fraction: Float = 1f,
     showLoader: Boolean = false,
     isLoading: Boolean = false,
 ) {
@@ -144,7 +151,6 @@ fun DSButton(
                 scaleY = scale
             }
             .height(buttonStyle.height)
-            .conditional(fillWidth) { fillMaxWidth(fraction) }
             .conditional(!isLoading) {
                 alpha(if (enabled) 1f else pressedAlpha)
                 background(

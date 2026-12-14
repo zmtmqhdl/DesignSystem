@@ -73,13 +73,18 @@ private fun badgeStyle(badgeSize: BadgeSize): BadgeStyle {
 }
 
 /**
+ * Displays a compact label to highlight an item's status for quick visual recognition.
  *
- * Use [DSBadge] to highlight an item's status for quick visual recognition.
+ * Keep [text] short so the badge remains easy to scan. Its height, corner radius, padding, and
+ * text style are determined by [size].
  *
- * It is recommended to use short words to emphasize in the text.
- *
- * Do not set the size through [modifier].
- *
+ * @param text Short label displayed inside the badge.
+ * @param modifier Modifier applied to the badge container. Avoid setting its height because
+ * [size] determines the badge height.
+ * @param variant Chooses a filled or weak background and text color treatment.
+ * @param size Determines the badge's height, corner radius, padding, and text style.
+ * @param colorSet Color set used for the badge background and text.
+ * @param isLoading Whether to show the skeleton loading appearance and hide the label.
  */
 @Composable
 fun DSBadge(
