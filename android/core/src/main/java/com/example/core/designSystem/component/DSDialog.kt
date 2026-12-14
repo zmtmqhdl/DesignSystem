@@ -35,6 +35,29 @@ enum class DialogVariant {
     CONFIRM
 }
 
+/**
+ * Displays a modal dialog with a title, optional description, and action buttons.
+ *
+ * In [DialogVariant.CONFIRM], the cancel button is displayed only when both [cancelText] and
+ * [onCancelClick] are provided. When either action label is longer than seven characters, the
+ * buttons are arranged vertically.
+ *
+ * @param variant Chooses the dialog's action button layout.
+ * @param isVisible Whether the dialog is shown.
+ * @param title Main text displayed in the dialog.
+ * @param description Optional supporting text displayed below the title.
+ * @param onDismissRequest Called when dismissal by back press or outside tap is enabled.
+ * @param confirmText Label for the confirm button.
+ * @param onConfirmClick Called when the confirm button is tapped.
+ * @param cancelText Optional label for the cancel button in [DialogVariant.CONFIRM].
+ * @param onCancelClick Optional cancel action. The cancel button is shown only when this and
+ * [cancelText] are both provided.
+ * @param cancelButtonColorSet Color set used by the cancel button.
+ * @param dismissOnBackPress Whether a back press dismisses the dialog. When disabled, the dialog
+ * shakes in response.
+ * @param dismissOnClickOutside Whether tapping outside dismisses the dialog. When disabled, the
+ * dialog shakes in response.
+ */
 @Composable
 fun DSDialog(
     variant: DialogVariant = DialogVariant.ALERT,
