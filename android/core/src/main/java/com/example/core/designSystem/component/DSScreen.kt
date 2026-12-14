@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
@@ -48,7 +47,6 @@ enum class ScrollVariant {
     NONE, ENTER_ALWAYS, EXIT_UNTIL_COLLAPSED, PINNED
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun rememberTopBarScrollBehavior(
     variant: ScreenVariant
@@ -66,7 +64,6 @@ private fun rememberTopBarScrollBehavior(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun DSScreen(
@@ -174,7 +171,6 @@ fun DSScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @DSPreview
 @Composable
 fun ScreenPreview() {

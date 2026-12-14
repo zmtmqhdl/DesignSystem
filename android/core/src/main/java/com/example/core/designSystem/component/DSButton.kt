@@ -127,17 +127,14 @@ fun DSButton(
     val buttonStyle = buttonStyle(size)
     val pushedSize = 0.99f
     val dimColor = DSTheme.color.greyOpacity900
-
     val scale by animateFloatAsState(
         targetValue = if (isPressed && !isLoading) pushedSize else 1f,
         animationSpec = tween(durationMillis = 100, easing = FastOutSlowInEasing)
     )
-
     val overlayAlpha by animateFloatAsState(
         targetValue = if (isPressed && enabled && !isLoading && !showLoader) 0.12f else 0f,
         animationSpec = tween(durationMillis = 80, easing = FastOutSlowInEasing),
     )
-
     val buttonShape = RoundedCornerShape(buttonStyle.cornerRadius)
 
     Box(
