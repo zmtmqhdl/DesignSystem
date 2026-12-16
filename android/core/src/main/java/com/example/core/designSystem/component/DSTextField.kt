@@ -182,7 +182,7 @@ fun DSTextField(
                         }
 
                         else -> {
-                            Spacer(modifier = Modifier.width(width = DSTheme.dimension.dimension16))
+                            Spacer(Modifier.width(width = DSTheme.dimension.dimension16))
                         }
                     }
 
@@ -202,7 +202,7 @@ fun DSTextField(
                     }
 
                     if (isFocused && state.text.isNotEmpty()) {
-                        Spacer(modifier = Modifier.width(width = DSTheme.dimension.dimension4))
+                        Spacer(Modifier.width(width = DSTheme.dimension.dimension4))
 
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (variant == TextFieldVariant.PASSWORD) {

@@ -13,8 +13,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import com.example.core.designSystem.component.BottomSheetVariant
 import com.example.core.designSystem.component.ButtonSize
 import com.example.core.designSystem.component.ButtonVariant
+import com.example.core.designSystem.component.DSBottomSheet
 import com.example.core.designSystem.component.DSButton
 import com.example.core.designSystem.component.DSDialog
 import com.example.core.designSystem.component.DSScreen
@@ -40,7 +42,7 @@ fun MainScreen(
         isVisible = true
     }
 
-    DSDialog(
+    DSBottomSheet(
         isVisible = isVisible,
         title = "hi",
         description = "ddd",
@@ -49,7 +51,6 @@ fun MainScreen(
         cancelText = "no",
         onCancelClick = { isVisible = false },
         onDismissRequest = { isVisible = false },
-        variant = DialogVariant.CONFIRM
     )
 
     DSScreen(

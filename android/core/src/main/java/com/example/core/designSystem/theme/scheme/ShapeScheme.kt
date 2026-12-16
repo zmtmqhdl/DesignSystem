@@ -8,11 +8,11 @@ import androidx.compose.ui.graphics.Shape
 
 @Immutable
 object ShapeToken {
-    val bottomSheet = RoundedCornerShape(size = DimensionToken.dimension28)
-    val box = RoundedCornerShape(size = DimensionToken.dimension8)
-    val dialog = RoundedCornerShape(size = DimensionToken.dimension8)
-    val snackBar = RoundedCornerShape(size = DimensionToken.dimension8)
-    val textField = RoundedCornerShape(size = DimensionToken.dimension16)
+    val bottomSheet = RoundedCornerShape(DimensionToken.dimension28)
+    val box = RoundedCornerShape(DimensionToken.dimension8)
+    val dialog = RoundedCornerShape(DimensionToken.dimension8)
+    val snackBar = RoundedCornerShape(DimensionToken.dimension8)
+    val textField = RoundedCornerShape(DimensionToken.dimension16)
 }
 
 @Immutable

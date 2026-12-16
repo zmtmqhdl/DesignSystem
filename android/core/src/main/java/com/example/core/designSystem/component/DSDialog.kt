@@ -64,7 +64,7 @@ fun DSDialog(
     isVisible: Boolean,
     title: String,
     description: String? = null,
-    onDismissRequest: () -> Unit = {},
+    onDismissRequest: () -> Unit,
     confirmText: String,
     onConfirmClick: () -> Unit,
     cancelText: String? = null,
@@ -74,7 +74,7 @@ fun DSDialog(
     dismissOnClickOutside: Boolean = false,
 ) {
     val shape = DSTheme.shape.dialog
-    val coroutineScope = rememberCoroutineScope()
+    val scope = rememberCoroutineScope()
     val shakeOffset = remember { Animatable(0f) }
     val shakeAnimation = keyframes {
         durationMillis = 350
@@ -87,7 +87,7 @@ fun DSDialog(
     }
 
     val shakingDialog = {
-        coroutineScope.launch {
+        scope.launch {
             shakeOffset.animateTo(
                 targetValue = 0f,
                 animationSpec = shakeAnimation
@@ -100,143 +100,138 @@ fun DSDialog(
             onDismissRequest = {},
             properties = DialogProperties(
                 dismissOnBackPress = dismissOnBackPress,
-                dismissOnClickOutside = dismissOnClickOutside,
-            ),
-            content = {
-                BackHandler {
-                    if (dismissOnBackPress) {
-                        onDismissRequest()
-                    } else {
-                        shakingDialog()
-                    }
+                dismissOnClickOutside = dismissOnClickOutside
+            )
+        ) {
+            BackHandler {
+                if (dismissOnBackPress) {
+                    onDismissRequest()
+                } else {
+                    shakingDialog()
                 }
+            }
 
-                Box(
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {
+                            if (dismissOnClickOutside) {
+                                onDismissRequest()
+                            } else {
+                                shakingDialog()
+                            }
+                        }
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .offset {
+                            IntOffset(
+                                x = shakeOffset.value.dp.roundToPx(),
+                                y = 0
+                            )
+                        }
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
-                            onClick = {
-                                if (dismissOnClickOutside) {
-                                    onDismissRequest()
-                                } else {
-                                    shakingDialog()
-                                }
-                            }
-                        ),
-                    contentAlignment = Alignment.Center
+                            onClick = {}
+                        )
+                        .background(
+                            color = DSTheme.color.background.background,
+                            shape = shape
+                        )
+                        .padding(DSTheme.dimension.dimension16)
                 ) {
                     Column(
-                        modifier = Modifier
-                            .offset {
-                                IntOffset(
-                                    x = shakeOffset.value.dp.roundToPx(),
-                                    y = 0
-                                )
-                            }
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                                onClick = {}
-                            )
-                            .background(
-                                color = DSTheme.color.background.background,
-                                shape = shape
-                            )
-                            .padding(DSTheme.dimension.dimension16)
+                        modifier = Modifier.padding(horizontal = DSTheme.dimension.dimension6)
                     ) {
-                        Column(
-                            modifier = Modifier.padding(horizontal = DSTheme.dimension.dimension6)
-                        ) {
+                        DSText(
+                            text = title,
+                            style = DSTheme.typography.typography4.bold,
+                        )
+
+                        description?.let {
+                            Spacer(Modifier.height(DSTheme.dimension.dimension8))
+
                             DSText(
-                                text = title,
-                                style = DSTheme.typography.typography4.bold,
+                                text = it,
+                                style = DSTheme.typography.typography6.medium,
+                                color = DSTheme.color.text.sub
                             )
-
-                            description?.let {
-                                Spacer(modifier = Modifier.height(DSTheme.dimension.dimension8))
-
-                                DSText(
-                                    text = it,
-                                    style = DSTheme.typography.typography6.medium,
-                                    color = DSTheme.color.text.sub
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(DSTheme.dimension.dimension32))
                         }
 
-                        when (variant) {
-                            DialogVariant.ALERT -> {
-                                Box(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    contentAlignment = Alignment.BottomEnd
-                                ) {
+                        Spacer(Modifier.height(DSTheme.dimension.dimension20))
+                    }
+
+                    when (variant) {
+                        DialogVariant.ALERT -> {
+                            Box(
+                                modifier = Modifier.fillMaxWidth(),
+                                contentAlignment = Alignment.BottomEnd
+                            ) {
+                                DSButton(
+                                    text = confirmText,
+                                    onClick = onConfirmClick,
+                                    colorSet = DSTheme.color.blue
+                                )
+                            }
+                        }
+
+                        DialogVariant.CONFIRM -> {
+                            val stackButtons = (cancelText != null && cancelText.length > 7) || confirmText.length > 7
+
+                            if (stackButtons) {
+                                DSButton(
+                                    text = confirmText,
+                                    onClick = onConfirmClick,
+                                    colorSet = DSTheme.color.blue,
+                                    size = ButtonSize.LARGE,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                if (cancelText != null && onCancelClick != null) {
+                                    Spacer(Modifier.height(DSTheme.dimension.dimension8))
                                     DSButton(
-                                        text = confirmText,
-                                        onClick = onConfirmClick,
-                                        colorSet = DSTheme.color.blue
+                                        text = cancelText,
+                                        onClick = onCancelClick,
+                                        colorSet = cancelButtonColorSet,
+                                        variant = ButtonVariant.WEAK,
+                                        size = ButtonSize.LARGE,
+                                        modifier = Modifier.fillMaxWidth()
                                     )
                                 }
-                            }
-
-                            DialogVariant.CONFIRM -> {
-                                val stackButtons = (cancelText != null && cancelText.length > 7) || confirmText.length > 7
-
-                                if (stackButtons) {
+                            } else {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    if (cancelText != null && onCancelClick != null) {
+                                        DSButton(
+                                            text = cancelText,
+                                            onClick = onCancelClick,
+                                            colorSet = cancelButtonColorSet,
+                                            variant = ButtonVariant.WEAK,
+                                            size = ButtonSize.LARGE,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        Spacer(Modifier.width(DSTheme.dimension.dimension8))
+                                    }
                                     DSButton(
                                         text = confirmText,
                                         onClick = onConfirmClick,
                                         colorSet = DSTheme.color.blue,
                                         size = ButtonSize.LARGE,
-                                        modifier = Modifier.fillMaxWidth()
+                                        modifier = Modifier.weight(1f)
                                     )
-                                    Column(
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        if (cancelText != null && onCancelClick != null) {
-                                            Spacer(modifier = Modifier.height(DSTheme.dimension.dimension8))
-                                            DSButton(
-                                                text = cancelText,
-                                                onClick = onCancelClick,
-                                                colorSet = cancelButtonColorSet,
-                                                variant = ButtonVariant.WEAK,
-                                                size = ButtonSize.LARGE,
-                                                modifier = Modifier.fillMaxWidth()
-                                            )
-                                        }
-                                    }
-                                } else {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        if (cancelText != null && onCancelClick != null) {
-                                            DSButton(
-                                                text = cancelText,
-                                                onClick = onCancelClick,
-                                                colorSet = cancelButtonColorSet,
-                                                variant = ButtonVariant.WEAK,
-                                                size = ButtonSize.LARGE,
-                                                modifier = Modifier.weight(1f)
-                                            )
-                                            Spacer(modifier = Modifier.width(DSTheme.dimension.dimension8))
-                                        }
-                                        DSButton(
-                                            text = confirmText,
-                                            onClick = onConfirmClick,
-                                            colorSet = DSTheme.color.blue,
-                                            size = ButtonSize.LARGE,
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                    }
                                 }
                             }
                         }
                     }
                 }
             }
-        )
+        }
     }
 }
 
@@ -248,6 +243,7 @@ fun DSDialogPreview() {
         DSDialog(
             variant = DialogVariant.ALERT,
             isVisible = true,
+            onDismissRequest = {},
             title = "Title",
             description = "Description",
             confirmText = "confirm",

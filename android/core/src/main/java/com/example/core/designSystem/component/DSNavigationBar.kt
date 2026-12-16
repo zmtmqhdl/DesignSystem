@@ -166,7 +166,7 @@ fun DSNavigationBar(
                         color = if (selected) color.selectedIcon else color.unselectedIcon
                     )
 
-                    Spacer(modifier = Modifier.height(DSTheme.dimension.dimension1))
+                    Spacer(Modifier.height(DSTheme.dimension.dimension1))
 
                     DSText(
                         text = item.label,

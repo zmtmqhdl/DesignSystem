@@ -191,7 +191,7 @@ fun DSSnackBar(
                         ariaLabel = ariaLabel
                     )
 
-                    Spacer(modifier = Modifier.width(DSTheme.dimension.dimension4))
+                    Spacer(Modifier.width(DSTheme.dimension.dimension4))
                 }
 
                 Box(
@@ -204,7 +204,7 @@ fun DSSnackBar(
                 val onActionClick = data.onActionClick
 
                 if (buttonText != null && onActionClick != null) {
-                    Spacer(modifier = Modifier.width(DSTheme.dimension.dimension8))
+                    Spacer(Modifier.width(DSTheme.dimension.dimension8))
 
                     DSButton(
                         text = buttonText,
