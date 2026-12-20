@@ -12,6 +12,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.example.core.R
+import com.example.core.designSystem.theme.set.FontStyleSet
+import com.example.core.designSystem.theme.set.textStyle
+import com.example.core.designSystem.theme.token.FontSizeToken
+import com.example.core.designSystem.theme.token.FontWeightToken
+import com.example.core.designSystem.theme.token.LineHeightToken
+import com.example.core.designSystem.theme.token.MaxFontSizeToken
 
 /**
  * Light랑 SemiBold 추가 필요 (글씨체 자체)
@@ -19,110 +25,7 @@ import com.example.core.R
  * 기본 : Typography6Regular
  *
  */
-@Immutable
-data class FontStyleSet(
-    val light: TextStyle,
-    val regular: TextStyle,
-    val medium: TextStyle,
-    val semiBold: TextStyle,
-    val bold: TextStyle
-)
 
-@Immutable
-object DSFontSize {
-    val typography1 = 30.sp
-    val subTypography1 = 29.sp
-    val subTypography2 = 28.sp
-    val subTypography3 = 27.sp
-    val typography2 = 26.sp
-    val subTypography4 = 25.sp
-    val subTypography5 = 24.sp
-    val subTypography6 = 23.sp
-    val typography3 = 22.sp
-    val subTypography7 = 21.sp
-    val typography4 = 20.sp
-    val subTypography8 = 19.sp
-    val subTypography9 = 18.sp
-    val typography5 = 17.sp
-    val subTypography10 = 16.sp
-    val typography6 = 15.sp
-    val subTypography11 = 14.sp
-    val typography7 = 13.sp
-    val subTypography12 = 12.sp
-    val subTypography13 = 11.sp
-}
-
-@Immutable
-object DSLineHeight {
-    val typography1 = 40.sp
-    val subTypography1 = 38.sp
-    val subTypography2 = 37.sp
-    val subTypography3 = 36.sp
-    val typography2 = 35.sp
-    val subTypography4 = 34.sp
-    val subTypography5 = 33.sp
-    val subTypography6 = 32.sp
-    val typography3 = 31.sp
-    val subTypography7 = 30.sp
-    val typography4 = 29.sp
-    val subTypography8 = 28.sp
-    val subTypography9 = 27.sp
-    val typography5 = 25.5.sp
-    val subTypography10 = 24.sp
-    val typography6 = 22.5.sp
-    val subTypography11 = 21.sp
-    val typography7 = 19.5.sp
-    val subTypography12 = 18.sp
-    val subTypography13 = 16.5.sp
-}
-
-@Immutable
-object DSMaxFontSize {
-    val typography1 = 42.sp
-    val subTypography1 = 42.sp
-    val subTypography2 = 41.sp
-    val subTypography3 = 41.sp
-    val typography2 = 41.sp
-    val subTypography4 = 41.sp
-    val subTypography5 = 40.sp
-    val subTypography6 = 40.sp
-    val typography3 = 40.sp
-    val subTypography7 = 40.sp
-    val typography4 = 40.sp
-    val subTypography8 = 40.sp
-    val subTypography9 = 39.sp
-    val typography5 = 39.sp
-    val subTypography10 = 39.sp
-    val typography6 = 37.sp
-    val subTypography11 = 36.sp
-    val typography7 = 34.sp
-    val subTypography12 = 32.sp
-    val subTypography13 = 31.sp
-}
-
-@Immutable
-object DSFontWeight {
-    val light = FontWeight(100)
-    val regular = FontWeight(400)
-    val medium = FontWeight(500)
-    val semiBold = FontWeight(600)
-    val bold = FontWeight(700)
-}
-
-private fun textStyle(
-    fontSize: TextUnit,
-    maxFontSize: TextUnit,
-    lineHeight: TextUnit,
-    weight: FontWeight,
-    fontRes: Int
-): TextStyle {
-    return TextStyle(
-        fontFamily = FontFamily(Font(fontRes)),
-        fontSize = fontSize.value.coerceAtMost(maxFontSize.value).sp,
-        fontWeight = weight,
-        lineHeight = lineHeight
-    )
-}
 
 @Immutable
 data class TypographyScheme(
@@ -154,757 +57,757 @@ fun typography(): TypographyScheme {
         TypographyScheme(
             typography1 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.typography1,
-                    maxFontSize = DSMaxFontSize.typography1,
-                    lineHeight = DSLineHeight.typography1,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.typography1,
+                    maxFontSize = MaxFontSizeToken.typography1,
+                    lineHeight = LineHeightToken.typography1,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.typography1,
-                    maxFontSize = DSMaxFontSize.typography1,
-                    lineHeight = DSLineHeight.typography1,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.typography1,
+                    maxFontSize = MaxFontSizeToken.typography1,
+                    lineHeight = LineHeightToken.typography1,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.typography1,
-                    maxFontSize = DSMaxFontSize.typography1,
-                    lineHeight = DSLineHeight.typography1,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.typography1,
+                    maxFontSize = MaxFontSizeToken.typography1,
+                    lineHeight = LineHeightToken.typography1,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.typography1,
-                    maxFontSize = DSMaxFontSize.typography1,
-                    lineHeight = DSLineHeight.typography1,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.typography1,
+                    maxFontSize = MaxFontSizeToken.typography1,
+                    lineHeight = LineHeightToken.typography1,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.typography1,
-                    maxFontSize = DSMaxFontSize.typography1,
-                    lineHeight = DSLineHeight.typography1,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.typography1,
+                    maxFontSize = MaxFontSizeToken.typography1,
+                    lineHeight = LineHeightToken.typography1,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography1 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography1,
-                    maxFontSize = DSMaxFontSize.subTypography1,
-                    lineHeight = DSLineHeight.subTypography1,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography1,
+                    maxFontSize = MaxFontSizeToken.subTypography1,
+                    lineHeight = LineHeightToken.subTypography1,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography1,
-                    maxFontSize = DSMaxFontSize.subTypography1,
-                    lineHeight = DSLineHeight.subTypography1,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography1,
+                    maxFontSize = MaxFontSizeToken.subTypography1,
+                    lineHeight = LineHeightToken.subTypography1,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography1,
-                    maxFontSize = DSMaxFontSize.subTypography1,
-                    lineHeight = DSLineHeight.subTypography1,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography1,
+                    maxFontSize = MaxFontSizeToken.subTypography1,
+                    lineHeight = LineHeightToken.subTypography1,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography1,
-                    maxFontSize = DSMaxFontSize.subTypography1,
-                    lineHeight = DSLineHeight.subTypography1,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography1,
+                    maxFontSize = MaxFontSizeToken.subTypography1,
+                    lineHeight = LineHeightToken.subTypography1,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography1,
-                    maxFontSize = DSMaxFontSize.subTypography1,
-                    lineHeight = DSLineHeight.subTypography1,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography1,
+                    maxFontSize = MaxFontSizeToken.subTypography1,
+                    lineHeight = LineHeightToken.subTypography1,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography2 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography2,
-                    maxFontSize = DSMaxFontSize.subTypography2,
-                    lineHeight = DSLineHeight.subTypography2,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography2,
+                    maxFontSize = MaxFontSizeToken.subTypography2,
+                    lineHeight = LineHeightToken.subTypography2,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography2,
-                    maxFontSize = DSMaxFontSize.subTypography2,
-                    lineHeight = DSLineHeight.subTypography2,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography2,
+                    maxFontSize = MaxFontSizeToken.subTypography2,
+                    lineHeight = LineHeightToken.subTypography2,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography2,
-                    maxFontSize = DSMaxFontSize.subTypography2,
-                    lineHeight = DSLineHeight.subTypography2,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography2,
+                    maxFontSize = MaxFontSizeToken.subTypography2,
+                    lineHeight = LineHeightToken.subTypography2,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography2,
-                    maxFontSize = DSMaxFontSize.subTypography2,
-                    lineHeight = DSLineHeight.subTypography2,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography2,
+                    maxFontSize = MaxFontSizeToken.subTypography2,
+                    lineHeight = LineHeightToken.subTypography2,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography2,
-                    maxFontSize = DSMaxFontSize.subTypography2,
-                    lineHeight = DSLineHeight.subTypography2,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography2,
+                    maxFontSize = MaxFontSizeToken.subTypography2,
+                    lineHeight = LineHeightToken.subTypography2,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography3 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography3,
-                    maxFontSize = DSMaxFontSize.subTypography3,
-                    lineHeight = DSLineHeight.subTypography3,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography3,
+                    maxFontSize = MaxFontSizeToken.subTypography3,
+                    lineHeight = LineHeightToken.subTypography3,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography3,
-                    maxFontSize = DSMaxFontSize.subTypography3,
-                    lineHeight = DSLineHeight.subTypography3,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography3,
+                    maxFontSize = MaxFontSizeToken.subTypography3,
+                    lineHeight = LineHeightToken.subTypography3,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography3,
-                    maxFontSize = DSMaxFontSize.subTypography3,
-                    lineHeight = DSLineHeight.subTypography3,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography3,
+                    maxFontSize = MaxFontSizeToken.subTypography3,
+                    lineHeight = LineHeightToken.subTypography3,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography3,
-                    maxFontSize = DSMaxFontSize.subTypography3,
-                    lineHeight = DSLineHeight.subTypography3,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography3,
+                    maxFontSize = MaxFontSizeToken.subTypography3,
+                    lineHeight = LineHeightToken.subTypography3,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography3,
-                    maxFontSize = DSMaxFontSize.subTypography3,
-                    lineHeight = DSLineHeight.subTypography3,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography3,
+                    maxFontSize = MaxFontSizeToken.subTypography3,
+                    lineHeight = LineHeightToken.subTypography3,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
             typography2 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.typography2,
-                    maxFontSize = DSMaxFontSize.typography2,
-                    lineHeight = DSLineHeight.typography2,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.typography2,
+                    maxFontSize = MaxFontSizeToken.typography2,
+                    lineHeight = LineHeightToken.typography2,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.typography2,
-                    maxFontSize = DSMaxFontSize.typography2,
-                    lineHeight = DSLineHeight.typography2,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.typography2,
+                    maxFontSize = MaxFontSizeToken.typography2,
+                    lineHeight = LineHeightToken.typography2,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.typography2,
-                    maxFontSize = DSMaxFontSize.typography2,
-                    lineHeight = DSLineHeight.typography2,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.typography2,
+                    maxFontSize = MaxFontSizeToken.typography2,
+                    lineHeight = LineHeightToken.typography2,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.typography2,
-                    maxFontSize = DSMaxFontSize.typography2,
-                    lineHeight = DSLineHeight.typography2,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.typography2,
+                    maxFontSize = MaxFontSizeToken.typography2,
+                    lineHeight = LineHeightToken.typography2,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.typography2,
-                    maxFontSize = DSMaxFontSize.typography2,
-                    lineHeight = DSLineHeight.typography2,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.typography2,
+                    maxFontSize = MaxFontSizeToken.typography2,
+                    lineHeight = LineHeightToken.typography2,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography4 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography4,
-                    maxFontSize = DSMaxFontSize.subTypography4,
-                    lineHeight = DSLineHeight.subTypography4,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography4,
+                    maxFontSize = MaxFontSizeToken.subTypography4,
+                    lineHeight = LineHeightToken.subTypography4,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography4,
-                    maxFontSize = DSMaxFontSize.subTypography4,
-                    lineHeight = DSLineHeight.subTypography4,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography4,
+                    maxFontSize = MaxFontSizeToken.subTypography4,
+                    lineHeight = LineHeightToken.subTypography4,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography4,
-                    maxFontSize = DSMaxFontSize.subTypography4,
-                    lineHeight = DSLineHeight.subTypography4,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography4,
+                    maxFontSize = MaxFontSizeToken.subTypography4,
+                    lineHeight = LineHeightToken.subTypography4,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography4,
-                    maxFontSize = DSMaxFontSize.subTypography4,
-                    lineHeight = DSLineHeight.subTypography4,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography4,
+                    maxFontSize = MaxFontSizeToken.subTypography4,
+                    lineHeight = LineHeightToken.subTypography4,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography4,
-                    maxFontSize = DSMaxFontSize.subTypography4,
-                    lineHeight = DSLineHeight.subTypography4,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography4,
+                    maxFontSize = MaxFontSizeToken.subTypography4,
+                    lineHeight = LineHeightToken.subTypography4,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography5 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography5,
-                    maxFontSize = DSMaxFontSize.subTypography5,
-                    lineHeight = DSLineHeight.subTypography5,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography5,
+                    maxFontSize = MaxFontSizeToken.subTypography5,
+                    lineHeight = LineHeightToken.subTypography5,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography5,
-                    maxFontSize = DSMaxFontSize.subTypography5,
-                    lineHeight = DSLineHeight.subTypography5,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography5,
+                    maxFontSize = MaxFontSizeToken.subTypography5,
+                    lineHeight = LineHeightToken.subTypography5,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography5,
-                    maxFontSize = DSMaxFontSize.subTypography5,
-                    lineHeight = DSLineHeight.subTypography5,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography5,
+                    maxFontSize = MaxFontSizeToken.subTypography5,
+                    lineHeight = LineHeightToken.subTypography5,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography5,
-                    maxFontSize = DSMaxFontSize.subTypography5,
-                    lineHeight = DSLineHeight.subTypography5,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography5,
+                    maxFontSize = MaxFontSizeToken.subTypography5,
+                    lineHeight = LineHeightToken.subTypography5,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography5,
-                    maxFontSize = DSMaxFontSize.subTypography5,
-                    lineHeight = DSLineHeight.subTypography5,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography5,
+                    maxFontSize = MaxFontSizeToken.subTypography5,
+                    lineHeight = LineHeightToken.subTypography5,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography6 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography6,
-                    maxFontSize = DSMaxFontSize.subTypography6,
-                    lineHeight = DSLineHeight.subTypography6,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography6,
+                    maxFontSize = MaxFontSizeToken.subTypography6,
+                    lineHeight = LineHeightToken.subTypography6,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography6,
-                    maxFontSize = DSMaxFontSize.subTypography6,
-                    lineHeight = DSLineHeight.subTypography6,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography6,
+                    maxFontSize = MaxFontSizeToken.subTypography6,
+                    lineHeight = LineHeightToken.subTypography6,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography6,
-                    maxFontSize = DSMaxFontSize.subTypography6,
-                    lineHeight = DSLineHeight.subTypography6,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography6,
+                    maxFontSize = MaxFontSizeToken.subTypography6,
+                    lineHeight = LineHeightToken.subTypography6,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography6,
-                    maxFontSize = DSMaxFontSize.subTypography6,
-                    lineHeight = DSLineHeight.subTypography6,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography6,
+                    maxFontSize = MaxFontSizeToken.subTypography6,
+                    lineHeight = LineHeightToken.subTypography6,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography6,
-                    maxFontSize = DSMaxFontSize.subTypography6,
-                    lineHeight = DSLineHeight.subTypography6,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography6,
+                    maxFontSize = MaxFontSizeToken.subTypography6,
+                    lineHeight = LineHeightToken.subTypography6,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
             typography3 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.typography3,
-                    maxFontSize = DSMaxFontSize.typography3,
-                    lineHeight = DSLineHeight.typography3,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.typography3,
+                    maxFontSize = MaxFontSizeToken.typography3,
+                    lineHeight = LineHeightToken.typography3,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.typography3,
-                    maxFontSize = DSMaxFontSize.typography3,
-                    lineHeight = DSLineHeight.typography3,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.typography3,
+                    maxFontSize = MaxFontSizeToken.typography3,
+                    lineHeight = LineHeightToken.typography3,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.typography3,
-                    maxFontSize = DSMaxFontSize.typography3,
-                    lineHeight = DSLineHeight.typography3,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.typography3,
+                    maxFontSize = MaxFontSizeToken.typography3,
+                    lineHeight = LineHeightToken.typography3,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.typography3,
-                    maxFontSize = DSMaxFontSize.typography3,
-                    lineHeight = DSLineHeight.typography3,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.typography3,
+                    maxFontSize = MaxFontSizeToken.typography3,
+                    lineHeight = LineHeightToken.typography3,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.typography3,
-                    maxFontSize = DSMaxFontSize.typography3,
-                    lineHeight = DSLineHeight.typography3,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.typography3,
+                    maxFontSize = MaxFontSizeToken.typography3,
+                    lineHeight = LineHeightToken.typography3,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography7 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography7,
-                    maxFontSize = DSMaxFontSize.subTypography7,
-                    lineHeight = DSLineHeight.subTypography7,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography7,
+                    maxFontSize = MaxFontSizeToken.subTypography7,
+                    lineHeight = LineHeightToken.subTypography7,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography7,
-                    maxFontSize = DSMaxFontSize.subTypography7,
-                    lineHeight = DSLineHeight.subTypography7,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography7,
+                    maxFontSize = MaxFontSizeToken.subTypography7,
+                    lineHeight = LineHeightToken.subTypography7,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography7,
-                    maxFontSize = DSMaxFontSize.subTypography7,
-                    lineHeight = DSLineHeight.subTypography7,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography7,
+                    maxFontSize = MaxFontSizeToken.subTypography7,
+                    lineHeight = LineHeightToken.subTypography7,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography7,
-                    maxFontSize = DSMaxFontSize.subTypography7,
-                    lineHeight = DSLineHeight.subTypography7,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography7,
+                    maxFontSize = MaxFontSizeToken.subTypography7,
+                    lineHeight = LineHeightToken.subTypography7,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography7,
-                    maxFontSize = DSMaxFontSize.subTypography7,
-                    lineHeight = DSLineHeight.subTypography7,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography7,
+                    maxFontSize = MaxFontSizeToken.subTypography7,
+                    lineHeight = LineHeightToken.subTypography7,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             typography4 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.typography4,
-                    maxFontSize = DSMaxFontSize.typography4,
-                    lineHeight = DSLineHeight.typography4,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.typography4,
+                    maxFontSize = MaxFontSizeToken.typography4,
+                    lineHeight = LineHeightToken.typography4,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.typography4,
-                    maxFontSize = DSMaxFontSize.typography4,
-                    lineHeight = DSLineHeight.typography4,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.typography4,
+                    maxFontSize = MaxFontSizeToken.typography4,
+                    lineHeight = LineHeightToken.typography4,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.typography4,
-                    maxFontSize = DSMaxFontSize.typography4,
-                    lineHeight = DSLineHeight.typography4,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.typography4,
+                    maxFontSize = MaxFontSizeToken.typography4,
+                    lineHeight = LineHeightToken.typography4,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.typography4,
-                    maxFontSize = DSMaxFontSize.typography4,
-                    lineHeight = DSLineHeight.typography4,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.typography4,
+                    maxFontSize = MaxFontSizeToken.typography4,
+                    lineHeight = LineHeightToken.typography4,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.typography4,
-                    maxFontSize = DSMaxFontSize.typography4,
-                    lineHeight = DSLineHeight.typography4,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.typography4,
+                    maxFontSize = MaxFontSizeToken.typography4,
+                    lineHeight = LineHeightToken.typography4,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography8 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography8,
-                    maxFontSize = DSMaxFontSize.subTypography8,
-                    lineHeight = DSLineHeight.subTypography8,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography8,
+                    maxFontSize = MaxFontSizeToken.subTypography8,
+                    lineHeight = LineHeightToken.subTypography8,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography8,
-                    maxFontSize = DSMaxFontSize.subTypography8,
-                    lineHeight = DSLineHeight.subTypography8,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography8,
+                    maxFontSize = MaxFontSizeToken.subTypography8,
+                    lineHeight = LineHeightToken.subTypography8,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography8,
-                    maxFontSize = DSMaxFontSize.subTypography8,
-                    lineHeight = DSLineHeight.subTypography8,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography8,
+                    maxFontSize = MaxFontSizeToken.subTypography8,
+                    lineHeight = LineHeightToken.subTypography8,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography8,
-                    maxFontSize = DSMaxFontSize.subTypography8,
-                    lineHeight = DSLineHeight.subTypography8,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography8,
+                    maxFontSize = MaxFontSizeToken.subTypography8,
+                    lineHeight = LineHeightToken.subTypography8,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography8,
-                    maxFontSize = DSMaxFontSize.subTypography8,
-                    lineHeight = DSLineHeight.subTypography8,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography8,
+                    maxFontSize = MaxFontSizeToken.subTypography8,
+                    lineHeight = LineHeightToken.subTypography8,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography9 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography9,
-                    maxFontSize = DSMaxFontSize.subTypography9,
-                    lineHeight = DSLineHeight.subTypography9,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography9,
+                    maxFontSize = MaxFontSizeToken.subTypography9,
+                    lineHeight = LineHeightToken.subTypography9,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography9,
-                    maxFontSize = DSMaxFontSize.subTypography9,
-                    lineHeight = DSLineHeight.subTypography9,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography9,
+                    maxFontSize = MaxFontSizeToken.subTypography9,
+                    lineHeight = LineHeightToken.subTypography9,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography9,
-                    maxFontSize = DSMaxFontSize.subTypography9,
-                    lineHeight = DSLineHeight.subTypography9,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography9,
+                    maxFontSize = MaxFontSizeToken.subTypography9,
+                    lineHeight = LineHeightToken.subTypography9,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography9,
-                    maxFontSize = DSMaxFontSize.subTypography9,
-                    lineHeight = DSLineHeight.subTypography9,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography9,
+                    maxFontSize = MaxFontSizeToken.subTypography9,
+                    lineHeight = LineHeightToken.subTypography9,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography9,
-                    maxFontSize = DSMaxFontSize.subTypography9,
-                    lineHeight = DSLineHeight.subTypography9,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography9,
+                    maxFontSize = MaxFontSizeToken.subTypography9,
+                    lineHeight = LineHeightToken.subTypography9,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
             typography5 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.typography5,
-                    maxFontSize = DSMaxFontSize.typography5,
-                    lineHeight = DSLineHeight.typography5,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.typography5,
+                    maxFontSize = MaxFontSizeToken.typography5,
+                    lineHeight = LineHeightToken.typography5,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.typography5,
-                    maxFontSize = DSMaxFontSize.typography5,
-                    lineHeight = DSLineHeight.typography5,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.typography5,
+                    maxFontSize = MaxFontSizeToken.typography5,
+                    lineHeight = LineHeightToken.typography5,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.typography5,
-                    maxFontSize = DSMaxFontSize.typography5,
-                    lineHeight = DSLineHeight.typography5,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.typography5,
+                    maxFontSize = MaxFontSizeToken.typography5,
+                    lineHeight = LineHeightToken.typography5,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.typography5,
-                    maxFontSize = DSMaxFontSize.typography5,
-                    lineHeight = DSLineHeight.typography5,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.typography5,
+                    maxFontSize = MaxFontSizeToken.typography5,
+                    lineHeight = LineHeightToken.typography5,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.typography5,
-                    maxFontSize = DSMaxFontSize.typography5,
-                    lineHeight = DSLineHeight.typography5,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.typography5,
+                    maxFontSize = MaxFontSizeToken.typography5,
+                    lineHeight = LineHeightToken.typography5,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography10 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography10,
-                    maxFontSize = DSMaxFontSize.subTypography10,
-                    lineHeight = DSLineHeight.subTypography10,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography10,
+                    maxFontSize = MaxFontSizeToken.subTypography10,
+                    lineHeight = LineHeightToken.subTypography10,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography10,
-                    maxFontSize = DSMaxFontSize.subTypography10,
-                    lineHeight = DSLineHeight.subTypography10,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography10,
+                    maxFontSize = MaxFontSizeToken.subTypography10,
+                    lineHeight = LineHeightToken.subTypography10,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography10,
-                    maxFontSize = DSMaxFontSize.subTypography10,
-                    lineHeight = DSLineHeight.subTypography10,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography10,
+                    maxFontSize = MaxFontSizeToken.subTypography10,
+                    lineHeight = LineHeightToken.subTypography10,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography10,
-                    maxFontSize = DSMaxFontSize.subTypography10,
-                    lineHeight = DSLineHeight.subTypography10,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography10,
+                    maxFontSize = MaxFontSizeToken.subTypography10,
+                    lineHeight = LineHeightToken.subTypography10,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography10,
-                    maxFontSize = DSMaxFontSize.subTypography10,
-                    lineHeight = DSLineHeight.subTypography10,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography10,
+                    maxFontSize = MaxFontSizeToken.subTypography10,
+                    lineHeight = LineHeightToken.subTypography10,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             typography6 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.typography6,
-                    maxFontSize = DSMaxFontSize.typography6,
-                    lineHeight = DSLineHeight.typography6,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.typography6,
+                    maxFontSize = MaxFontSizeToken.typography6,
+                    lineHeight = LineHeightToken.typography6,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.typography6,
-                    maxFontSize = DSMaxFontSize.typography6,
-                    lineHeight = DSLineHeight.typography6,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.typography6,
+                    maxFontSize = MaxFontSizeToken.typography6,
+                    lineHeight = LineHeightToken.typography6,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.typography6,
-                    maxFontSize = DSMaxFontSize.typography6,
-                    lineHeight = DSLineHeight.typography6,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.typography6,
+                    maxFontSize = MaxFontSizeToken.typography6,
+                    lineHeight = LineHeightToken.typography6,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.typography6,
-                    maxFontSize = DSMaxFontSize.typography6,
-                    lineHeight = DSLineHeight.typography6,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.typography6,
+                    maxFontSize = MaxFontSizeToken.typography6,
+                    lineHeight = LineHeightToken.typography6,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.typography6,
-                    maxFontSize = DSMaxFontSize.typography6,
-                    lineHeight = DSLineHeight.typography6,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.typography6,
+                    maxFontSize = MaxFontSizeToken.typography6,
+                    lineHeight = LineHeightToken.typography6,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography11 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography11,
-                    maxFontSize = DSMaxFontSize.subTypography11,
-                    lineHeight = DSLineHeight.subTypography11,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography11,
+                    maxFontSize = MaxFontSizeToken.subTypography11,
+                    lineHeight = LineHeightToken.subTypography11,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography11,
-                    maxFontSize = DSMaxFontSize.subTypography11,
-                    lineHeight = DSLineHeight.subTypography11,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography11,
+                    maxFontSize = MaxFontSizeToken.subTypography11,
+                    lineHeight = LineHeightToken.subTypography11,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography11,
-                    maxFontSize = DSMaxFontSize.subTypography11,
-                    lineHeight = DSLineHeight.subTypography11,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography11,
+                    maxFontSize = MaxFontSizeToken.subTypography11,
+                    lineHeight = LineHeightToken.subTypography11,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography11,
-                    maxFontSize = DSMaxFontSize.subTypography11,
-                    lineHeight = DSLineHeight.subTypography11,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography11,
+                    maxFontSize = MaxFontSizeToken.subTypography11,
+                    lineHeight = LineHeightToken.subTypography11,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography11,
-                    maxFontSize = DSMaxFontSize.subTypography11,
-                    lineHeight = DSLineHeight.subTypography11,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography11,
+                    maxFontSize = MaxFontSizeToken.subTypography11,
+                    lineHeight = LineHeightToken.subTypography11,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             typography7 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.typography7,
-                    maxFontSize = DSMaxFontSize.typography7,
-                    lineHeight = DSLineHeight.typography7,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.typography7,
+                    maxFontSize = MaxFontSizeToken.typography7,
+                    lineHeight = LineHeightToken.typography7,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.typography7,
-                    maxFontSize = DSMaxFontSize.typography7,
-                    lineHeight = DSLineHeight.typography7,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.typography7,
+                    maxFontSize = MaxFontSizeToken.typography7,
+                    lineHeight = LineHeightToken.typography7,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.typography7,
-                    maxFontSize = DSMaxFontSize.typography7,
-                    lineHeight = DSLineHeight.typography7,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.typography7,
+                    maxFontSize = MaxFontSizeToken.typography7,
+                    lineHeight = LineHeightToken.typography7,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.typography7,
-                    maxFontSize = DSMaxFontSize.typography7,
-                    lineHeight = DSLineHeight.typography7,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.typography7,
+                    maxFontSize = MaxFontSizeToken.typography7,
+                    lineHeight = LineHeightToken.typography7,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.typography7,
-                    maxFontSize = DSMaxFontSize.typography7,
-                    lineHeight = DSLineHeight.typography7,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.typography7,
+                    maxFontSize = MaxFontSizeToken.typography7,
+                    lineHeight = LineHeightToken.typography7,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography12 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography12,
-                    maxFontSize = DSMaxFontSize.subTypography12,
-                    lineHeight = DSLineHeight.subTypography12,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography12,
+                    maxFontSize = MaxFontSizeToken.subTypography12,
+                    lineHeight = LineHeightToken.subTypography12,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography12,
-                    maxFontSize = DSMaxFontSize.subTypography12,
-                    lineHeight = DSLineHeight.subTypography12,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography12,
+                    maxFontSize = MaxFontSizeToken.subTypography12,
+                    lineHeight = LineHeightToken.subTypography12,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography12,
-                    maxFontSize = DSMaxFontSize.subTypography12,
-                    lineHeight = DSLineHeight.subTypography12,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography12,
+                    maxFontSize = MaxFontSizeToken.subTypography12,
+                    lineHeight = LineHeightToken.subTypography12,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography12,
-                    maxFontSize = DSMaxFontSize.subTypography12,
-                    lineHeight = DSLineHeight.subTypography12,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography12,
+                    maxFontSize = MaxFontSizeToken.subTypography12,
+                    lineHeight = LineHeightToken.subTypography12,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography12,
-                    maxFontSize = DSMaxFontSize.subTypography12,
-                    lineHeight = DSLineHeight.subTypography12,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography12,
+                    maxFontSize = MaxFontSizeToken.subTypography12,
+                    lineHeight = LineHeightToken.subTypography12,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             ),
 
             subTypography13 = FontStyleSet(
                 light = textStyle(
-                    fontSize = DSFontSize.subTypography13,
-                    maxFontSize = DSMaxFontSize.subTypography13,
-                    lineHeight = DSLineHeight.subTypography13,
-                    weight = DSFontWeight.light,
+                    fontSize = FontSizeToken.subTypography13,
+                    maxFontSize = MaxFontSizeToken.subTypography13,
+                    lineHeight = LineHeightToken.subTypography13,
+                    weight = FontWeightToken.light,
                     fontRes = R.font.regular
                 ),
                 regular = textStyle(
-                    fontSize = DSFontSize.subTypography13,
-                    maxFontSize = DSMaxFontSize.subTypography13,
-                    lineHeight = DSLineHeight.subTypography13,
-                    weight = DSFontWeight.regular,
+                    fontSize = FontSizeToken.subTypography13,
+                    maxFontSize = MaxFontSizeToken.subTypography13,
+                    lineHeight = LineHeightToken.subTypography13,
+                    weight = FontWeightToken.regular,
                     fontRes = R.font.regular
                 ),
                 medium = textStyle(
-                    fontSize = DSFontSize.subTypography13,
-                    maxFontSize = DSMaxFontSize.subTypography13,
-                    lineHeight = DSLineHeight.subTypography13,
-                    weight = DSFontWeight.medium,
+                    fontSize = FontSizeToken.subTypography13,
+                    maxFontSize = MaxFontSizeToken.subTypography13,
+                    lineHeight = LineHeightToken.subTypography13,
+                    weight = FontWeightToken.medium,
                     fontRes = R.font.medium
                 ),
                 semiBold = textStyle(
-                    fontSize = DSFontSize.subTypography13,
-                    maxFontSize = DSMaxFontSize.subTypography13,
-                    lineHeight = DSLineHeight.subTypography13,
-                    weight = DSFontWeight.semiBold,
+                    fontSize = FontSizeToken.subTypography13,
+                    maxFontSize = MaxFontSizeToken.subTypography13,
+                    lineHeight = LineHeightToken.subTypography13,
+                    weight = FontWeightToken.semiBold,
                     fontRes = R.font.bold
                 ),
                 bold = textStyle(
-                    fontSize = DSFontSize.subTypography13,
-                    maxFontSize = DSMaxFontSize.subTypography13,
-                    lineHeight = DSLineHeight.subTypography13,
-                    weight = DSFontWeight.bold,
+                    fontSize = FontSizeToken.subTypography13,
+                    maxFontSize = MaxFontSizeToken.subTypography13,
+                    lineHeight = LineHeightToken.subTypography13,
+                    weight = FontWeightToken.bold,
                     fontRes = R.font.bold
                 ),
             )

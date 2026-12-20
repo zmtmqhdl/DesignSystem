@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextMotion
@@ -50,6 +50,7 @@ enum class ButtonSize {
 
 private data class ButtonStyle(
     val height: Dp,
+    val shape: Shape,
     val cornerRadius: Dp,
     val horizontalPadding: Dp,
     val verticalPadding: Dp,
@@ -60,6 +61,7 @@ private data class ButtonStyle(
 private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
     ButtonSize.SMALL -> ButtonStyle(
         height = DSTheme.dimension.dimension32,
+        shape = DSTheme.shape.button.small,
         cornerRadius = DSTheme.dimension.dimension8,
         horizontalPadding = DSTheme.dimension.dimension10,
         verticalPadding = DSTheme.dimension.dimension2,
@@ -69,6 +71,7 @@ private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
     )
     ButtonSize.MEDIUM -> ButtonStyle(
         height = DSTheme.dimension.dimension38,
+        shape = DSTheme.shape.button.medium,
         cornerRadius = DSTheme.dimension.dimension10,
         horizontalPadding = DSTheme.dimension.dimension16,
         verticalPadding = DSTheme.dimension.dimension2,
@@ -78,6 +81,7 @@ private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
     )
     ButtonSize.LARGE -> ButtonStyle(
         height = DSTheme.dimension.dimension48,
+        shape = DSTheme.shape.button.large,
         cornerRadius = DSTheme.dimension.dimension14,
         horizontalPadding = DSTheme.dimension.dimension16,
         verticalPadding = DSTheme.dimension.dimension2,
@@ -87,6 +91,7 @@ private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
     )
     ButtonSize.XLARGE -> ButtonStyle(
         height = DSTheme.dimension.dimension56,
+        shape = DSTheme.shape.button.xLarge,
         cornerRadius = DSTheme.dimension.dimension16,
         horizontalPadding = DSTheme.dimension.dimension28,
         verticalPadding = DSTheme.dimension.dimension15,
@@ -142,8 +147,6 @@ fun DSButton(
         targetValue = if (isPressed && enabled && !isLoading && !showLoader) 0.12f else 0f,
         animationSpec = tween(durationMillis = 80, easing = FastOutSlowInEasing),
     )
-    val buttonShape = RoundedCornerShape(buttonStyle.cornerRadius)
-
     Box(
         modifier = modifier
             .graphicsLayer {
@@ -158,7 +161,7 @@ fun DSButton(
                         ButtonVariant.FILL -> colorSet.mainBackgroundColor
                         ButtonVariant.WEAK -> colorSet.subBackgroundColor
                     },
-                    shape = buttonShape
+                    shape = buttonStyle.shape
                 )
             }
             .drawWithContent {
@@ -170,7 +173,7 @@ fun DSButton(
                     )
                 }
             }
-            .clip(shape = buttonShape)
+            .clip(shape = buttonStyle.shape)
             .skeletonAnimation(isLoading = isLoading)
             .clickable(
                 enabled = enabled && !showLoader && !isLoading,

@@ -1,27 +1,22 @@
 package com.example.core.designSystem.theme.scheme
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Shape
-
-@Immutable
-object ShapeToken {
-    val bottomSheet = RoundedCornerShape(DimensionToken.dimension28)
-    val box = RoundedCornerShape(DimensionToken.dimension8)
-    val dialog = RoundedCornerShape(DimensionToken.dimension8)
-    val snackBar = RoundedCornerShape(DimensionToken.dimension8)
-    val textField = RoundedCornerShape(DimensionToken.dimension16)
-}
+import com.example.core.designSystem.theme.set.BadgeShape
+import com.example.core.designSystem.theme.set.ButtonShape
+import com.example.core.designSystem.theme.token.ShapeToken
 
 @Immutable
 class ShapeScheme(
-    val bottomSheet: Shape,
+    val badge: BadgeShape,
+    val button: ButtonShape,
     val box: Shape,
     val dialog: Shape,
     val snackBar: Shape,
     val textField: Shape,
+    val bottomSheet: Shape,
 )
 
 val LocalShapes: ProvidableCompositionLocal<ShapeScheme> = staticCompositionLocalOf {
@@ -29,9 +24,11 @@ val LocalShapes: ProvidableCompositionLocal<ShapeScheme> = staticCompositionLoca
 }
 
 val shapeScheme = ShapeScheme(
-    bottomSheet = ShapeToken.bottomSheet,
+    badge = ShapeToken.badge,
+    button = ShapeToken.button,
     box = ShapeToken.box,
     dialog = ShapeToken.dialog,
     snackBar = ShapeToken.snackBar,
     textField = ShapeToken.textField,
+    bottomSheet = ShapeToken.bottomSheet,
 )
