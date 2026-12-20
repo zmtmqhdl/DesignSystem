@@ -44,14 +44,21 @@ enum class IconButtonVariant {
 }
 
 /**
- * Use [DSIconButton] to provide a button that uses an icon instead of text.
+ * Displays a tappable button that uses an icon instead of a text label.
  *
- * The overall layout size is determined by [boxSize].
+ * Use [boxSize] to set the button container size and [iconWidth] and [iconHeight] to set the icon
+ * size. Provide [ariaLabel] so accessibility services can describe the button's action.
  *
- * The icon size inside it is determined by [iconWidth] and [iconHeight].
- *
- * [ariaLabel] provides an accessibility description for the icon.
- *
+ * @param modifier Modifier applied to the button container.
+ * @param icon Vector asset displayed inside the button.
+ * @param onClick Action invoked when the button is tapped.
+ * @param boxSize Width and height of the button container.
+ * @param iconWidth Width of the icon.
+ * @param iconHeight Height of the icon.
+ * @param variant Chooses the clear, filled, or bordered appearance.
+ * @param colorSet Color set used for the button background, border, and icon.
+ * @param ariaLabel Accessibility description announced for the button.
+ * @param isLoading Whether to show the skeleton loading appearance and disable taps.
  */
 @Composable
 fun DSIconButton(

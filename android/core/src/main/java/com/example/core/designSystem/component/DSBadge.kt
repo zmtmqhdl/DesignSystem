@@ -4,10 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.TextStyle
@@ -32,7 +32,7 @@ enum class BadgeSize {
 
 private data class BadgeStyle(
     val height: Dp,
-    val cornerRadius: Dp,
+    val shape: Shape,
     val horizontalPadding: Dp,
     val verticalPadding: Dp,
     val textStyle: TextStyle,
@@ -43,28 +43,28 @@ private fun badgeStyle(badgeSize: BadgeSize): BadgeStyle {
     return when (badgeSize) {
         BadgeSize.XSMALL -> BadgeStyle(
             height = DSTheme.dimension.dimension21,
-            cornerRadius = DSTheme.dimension.dimension9,
+            shape = DSTheme.shape.badge.xSmall,
             horizontalPadding = DSTheme.dimension.dimension7,
             verticalPadding = DSTheme.dimension.dimension3,
             textStyle = DSTheme.typography.subTypography13.semiBold,
         )
         BadgeSize.SMALL -> BadgeStyle(
             height = DSTheme.dimension.dimension24,
-            cornerRadius = DSTheme.dimension.dimension11,
+            shape = DSTheme.shape.badge.small,
             horizontalPadding = DSTheme.dimension.dimension7,
             verticalPadding = DSTheme.dimension.dimension3,
             textStyle = DSTheme.typography.subTypography12.bold,
         )
         BadgeSize.MEDIUM -> BadgeStyle(
             height = DSTheme.dimension.dimension25,
-            cornerRadius = DSTheme.dimension.dimension12,
+            shape = DSTheme.shape.badge.medium,
             horizontalPadding = DSTheme.dimension.dimension7,
             verticalPadding = DSTheme.dimension.dimension3,
             textStyle = DSTheme.typography.typography7.semiBold,
         )
         BadgeSize.LARGE -> BadgeStyle(
             height = DSTheme.dimension.dimension29,
-            cornerRadius = DSTheme.dimension.dimension13,
+            shape = DSTheme.shape.badge.large,
             horizontalPadding = DSTheme.dimension.dimension8,
             verticalPadding = DSTheme.dimension.dimension4,
             textStyle = DSTheme.typography.subTypography11.bold,
@@ -73,13 +73,18 @@ private fun badgeStyle(badgeSize: BadgeSize): BadgeStyle {
 }
 
 /**
+ * Displays a compact label to highlight an item's status for quick visual recognition.
  *
- * Use [DSBadge] to highlight an item's status for quick visual recognition.
+ * Keep [text] short so the badge remains easy to scan. Its height, corner radius, padding, and
+ * text style are determined by [size].
  *
- * It is recommended to use short words to emphasize in the text.
- *
- * Do not set the size through [modifier].
- *
+ * @param text Short label displayed inside the badge.
+ * @param modifier Modifier applied to the badge container. Avoid setting its height because
+ * [size] determines the badge height.
+ * @param variant Chooses a filled or weak background and text color treatment.
+ * @param size Determines the badge's height, corner radius, padding, and text style.
+ * @param colorSet Color set used for the badge background and text.
+ * @param isLoading Whether to show the skeleton loading appearance and hide the label.
  */
 @Composable
 fun DSBadge(
@@ -91,7 +96,6 @@ fun DSBadge(
     isLoading: Boolean = false
 ) {
     val badgeStyle = badgeStyle(size)
-    val badgeShape = RoundedCornerShape(badgeStyle.cornerRadius)
 
     Box(
         modifier = modifier
@@ -102,10 +106,10 @@ fun DSBadge(
                         BadgeVariant.FILL -> colorSet.mainBackgroundColor
                         BadgeVariant.WEAK -> colorSet.subBackgroundColor
                     },
-                    shape = badgeShape
+                    shape = badgeStyle.shape
                 )
             }
-            .clip(badgeShape)
+            .clip(badgeStyle.shape)
             .skeletonAnimation(isLoading),
         contentAlignment = Alignment.Center
     ) {

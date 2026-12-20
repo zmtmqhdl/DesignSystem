@@ -100,7 +100,7 @@ fun DSTopBar(
                 navigationIcon?.let {
                     it()
                 }
-                Spacer(modifier = Modifier.width(width = DSTheme.dimension.dimension12))
+                Spacer(Modifier.width(width = DSTheme.dimension.dimension12))
 
                 title?.let {
                     DSText(
@@ -113,7 +113,7 @@ fun DSTopBar(
                     it()
                 }
 
-                Spacer(modifier = Modifier.weight(weight = 1f))
+                Spacer(Modifier.weight(weight = 1f))
 
                 actions?.let {
                     Row(
@@ -149,7 +149,7 @@ fun DSTopBar(
                         it()
                     }
 
-                    Spacer(modifier = Modifier.weight(weight = 1f))
+                    Spacer(Modifier.weight(weight = 1f))
 
                     actions?.let {
                         Row(

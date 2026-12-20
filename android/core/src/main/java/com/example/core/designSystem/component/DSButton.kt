@@ -15,12 +15,10 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -31,11 +29,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.example.core.designSystem.animation.skeletonAnimation
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.theme.DSTheme
@@ -52,6 +50,7 @@ enum class ButtonSize {
 
 private data class ButtonStyle(
     val height: Dp,
+    val shape: Shape,
     val cornerRadius: Dp,
     val horizontalPadding: Dp,
     val verticalPadding: Dp,
@@ -62,6 +61,7 @@ private data class ButtonStyle(
 private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
     ButtonSize.SMALL -> ButtonStyle(
         height = DSTheme.dimension.dimension32,
+        shape = DSTheme.shape.button.small,
         cornerRadius = DSTheme.dimension.dimension8,
         horizontalPadding = DSTheme.dimension.dimension10,
         verticalPadding = DSTheme.dimension.dimension2,
@@ -71,6 +71,7 @@ private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
     )
     ButtonSize.MEDIUM -> ButtonStyle(
         height = DSTheme.dimension.dimension38,
+        shape = DSTheme.shape.button.medium,
         cornerRadius = DSTheme.dimension.dimension10,
         horizontalPadding = DSTheme.dimension.dimension16,
         verticalPadding = DSTheme.dimension.dimension2,
@@ -80,6 +81,7 @@ private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
     )
     ButtonSize.LARGE -> ButtonStyle(
         height = DSTheme.dimension.dimension48,
+        shape = DSTheme.shape.button.large,
         cornerRadius = DSTheme.dimension.dimension14,
         horizontalPadding = DSTheme.dimension.dimension16,
         verticalPadding = DSTheme.dimension.dimension2,
@@ -89,6 +91,7 @@ private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
     )
     ButtonSize.XLARGE -> ButtonStyle(
         height = DSTheme.dimension.dimension56,
+        shape = DSTheme.shape.button.xLarge,
         cornerRadius = DSTheme.dimension.dimension16,
         horizontalPadding = DSTheme.dimension.dimension28,
         verticalPadding = DSTheme.dimension.dimension15,
@@ -99,13 +102,24 @@ private fun buttonStyle(size: ButtonSize): ButtonStyle = when (size) {
 }
 
 /**
+ * Displays a button that performs an action when tapped.
  *
- * Use [DSButton] to trigger an action.
+ * Use [size] to choose the button's dimensions and text style. [variant] and [colorSet] determine
+ * its background and text colors.
  *
- * Use [size] to choose the button's dimensions and text style, and [variant] with [colorSet] to choose its colors.
+ * Avoid setting the button's size through [modifier]. Choose a [ButtonSize] with [size] instead.
  *
- * Do not set the size through [modifier].
- *
+ * @param modifier Modifier applied to the button container.
+ * @param text Label displayed inside the button.
+ * @param onClick Action invoked when the button is tapped.
+ * @param size Determines the button's height, corner radius, padding, and text style.
+ * @param variant Chooses the filled or weak visual style.
+ * @param colorSet Color set used for the button background and text.
+ * @param enabled Whether the button can be tapped.
+ * @param showLoader Whether to display the animated loader and hide the label. Taps are disabled
+ * while the loader is shown.
+ * @param isLoading Whether to display the skeleton loading appearance and hide the label. Taps are
+ * disabled while loading.
  */
 @Composable
 fun DSButton(
@@ -116,8 +130,6 @@ fun DSButton(
     variant: ButtonVariant = ButtonVariant.FILL,
     colorSet: ColorSet = DSTheme.color.blue,
     enabled: Boolean = true,
-    fillWidth: Boolean = false,
-    fraction: Float = 1f,
     showLoader: Boolean = false,
     isLoading: Boolean = false,
 ) {
@@ -127,19 +139,14 @@ fun DSButton(
     val buttonStyle = buttonStyle(size)
     val pushedSize = 0.99f
     val dimColor = DSTheme.color.greyOpacity900
-
     val scale by animateFloatAsState(
         targetValue = if (isPressed && !isLoading) pushedSize else 1f,
         animationSpec = tween(durationMillis = 100, easing = FastOutSlowInEasing)
     )
-
     val overlayAlpha by animateFloatAsState(
         targetValue = if (isPressed && enabled && !isLoading && !showLoader) 0.12f else 0f,
         animationSpec = tween(durationMillis = 80, easing = FastOutSlowInEasing),
     )
-
-    val buttonShape = RoundedCornerShape(buttonStyle.cornerRadius)
-
     Box(
         modifier = modifier
             .graphicsLayer {
@@ -147,7 +154,6 @@ fun DSButton(
                 scaleY = scale
             }
             .height(buttonStyle.height)
-            .conditional(fillWidth) { fillMaxWidth(fraction) }
             .conditional(!isLoading) {
                 alpha(if (enabled) 1f else pressedAlpha)
                 background(
@@ -155,7 +161,7 @@ fun DSButton(
                         ButtonVariant.FILL -> colorSet.mainBackgroundColor
                         ButtonVariant.WEAK -> colorSet.subBackgroundColor
                     },
-                    shape = buttonShape
+                    shape = buttonStyle.shape
                 )
             }
             .drawWithContent {
@@ -167,7 +173,7 @@ fun DSButton(
                     )
                 }
             }
-            .clip(shape = buttonShape)
+            .clip(shape = buttonStyle.shape)
             .skeletonAnimation(isLoading = isLoading)
             .clickable(
                 enabled = enabled && !showLoader && !isLoading,

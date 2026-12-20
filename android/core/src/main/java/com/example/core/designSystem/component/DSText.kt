@@ -1,12 +1,10 @@
 package com.example.core.designSystem.component
 
 import androidx.compose.foundation.basicMarquee
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -22,8 +20,8 @@ import com.example.core.util.extension.conditional
 
 @Composable
 fun DSText(
-    text: String,
     modifier: Modifier = Modifier,
+    text: String,
     color: Color = DSTheme.color.text.main,
     marquee: Boolean = false,
     marqueeDelayMillis: Int = 0,
@@ -74,7 +72,7 @@ fun DSText(
                 },
             color = color,
             overflow = if (enableMarquee) TextOverflow.Clip else overflow,
-            softWrap = if (enableMarquee) false else softWrap,
+            softWrap = !enableMarquee && softWrap,
             maxLines = if (enableMarquee) 1 else maxLines,
             style = style
         )
@@ -92,10 +90,10 @@ fun DSText(
 
 @DSPreview
 @Composable
-fun TextPreview() {
+fun DSTextPreview() {
     DSTheme {
         DSText(
-            text = "test",
+            text = "DSTextPreview",
             marquee = true
         )
     }
