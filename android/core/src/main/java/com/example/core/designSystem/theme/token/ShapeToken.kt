@@ -2,7 +2,6 @@ package com.example.core.designSystem.theme.token
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Immutable
-import com.example.core.designSystem.theme.scheme.DimensionToken
 import com.example.core.designSystem.theme.set.BadgeShape
 import com.example.core.designSystem.theme.set.ButtonShape
 
