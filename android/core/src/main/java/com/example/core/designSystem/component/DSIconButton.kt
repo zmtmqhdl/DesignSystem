@@ -26,15 +26,13 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.core.designSystem.animation.skeletonAnimation
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.icon.Close
 import com.example.core.designSystem.theme.DSTheme
-import com.example.core.designSystem.theme.scheme.ColorSet
+import com.example.core.designSystem.theme.set.ColorSet
 import com.example.core.util.extension.conditional
 
 enum class IconButtonVariant {
@@ -101,7 +99,7 @@ fun DSIconButton(
                 condition = variant == IconButtonVariant.FILL && !isLoading
             ) {
                 background(
-                    color = colorSet.subBackgroundColor,
+                    color = colorSet.subBackground,
                     shape = iconButtonShape
                 )
             }
@@ -110,7 +108,7 @@ fun DSIconButton(
             ) {
                 border(
                     width = 1.dp,
-                    color = colorSet.subBackgroundColor,
+                    color = colorSet.subBackground,
                     shape = iconButtonShape
                 )
             }
@@ -144,7 +142,7 @@ fun DSIconButton(
                 .conditional(isLoading) { alpha(0f) }
                 .width(iconWidth)
                 .height(iconHeight),
-            tint = colorSet.subColor
+            tint = colorSet.sub
         )
     }
 }

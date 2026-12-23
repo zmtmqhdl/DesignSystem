@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.Dp
 import com.example.core.designSystem.animation.skeletonAnimation
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.theme.DSTheme
-import com.example.core.designSystem.theme.scheme.ColorSet
+import com.example.core.designSystem.theme.set.ColorSet
 import com.example.core.util.extension.conditional
 
 enum class BadgeVariant {
@@ -103,8 +103,8 @@ fun DSBadge(
             .conditional(!isLoading) {
                 background(
                     color = when (variant) {
-                        BadgeVariant.FILL -> colorSet.mainBackgroundColor
-                        BadgeVariant.WEAK -> colorSet.subBackgroundColor
+                        BadgeVariant.FILL -> colorSet.mainBackground
+                        BadgeVariant.WEAK -> colorSet.subBackground
                     },
                     shape = badgeStyle.shape
                 )
@@ -122,8 +122,8 @@ fun DSBadge(
                     vertical = badgeStyle.verticalPadding
                 ),
             color = when (variant) {
-                BadgeVariant.FILL -> colorSet.mainColor
-                BadgeVariant.WEAK -> colorSet.subColor
+                BadgeVariant.FILL -> colorSet.main
+                BadgeVariant.WEAK -> colorSet.sub
             },
             style = badgeStyle.textStyle
         )

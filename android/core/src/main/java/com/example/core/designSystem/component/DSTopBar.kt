@@ -34,7 +34,7 @@ import com.example.core.designSystem.icon.Back
 import com.example.core.designSystem.icon.Forward
 import com.example.core.designSystem.icon.Password
 import com.example.core.designSystem.theme.DSTheme
-import com.example.core.designSystem.theme.scheme.BackgroundColorSet
+import com.example.core.designSystem.theme.set.BackgroundColorSet
 import kotlin.math.roundToInt
 
 enum class TopBarVariant {
