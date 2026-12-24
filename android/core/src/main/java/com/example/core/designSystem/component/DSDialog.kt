@@ -27,7 +27,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.theme.DSTheme
-import com.example.core.designSystem.theme.scheme.ColorSet
+import com.example.core.designSystem.theme.set.ColorSet
 import kotlinx.coroutines.launch
 
 enum class DialogVariant {

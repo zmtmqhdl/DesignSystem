@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.core.designSystem.theme.DSTheme
-import com.example.core.designSystem.theme.scheme.BackgroundColorSet
+import com.example.core.designSystem.theme.set.BackgroundColorSet
 
 @Composable
 fun DSContentLayout(

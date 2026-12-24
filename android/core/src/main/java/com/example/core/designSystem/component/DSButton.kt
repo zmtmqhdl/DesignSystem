@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.Dp
 import com.example.core.designSystem.animation.skeletonAnimation
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.theme.DSTheme
-import com.example.core.designSystem.theme.scheme.ColorSet
+import com.example.core.designSystem.theme.set.ColorSet
 import com.example.core.util.extension.conditional
 
 enum class ButtonVariant {
@@ -158,8 +158,8 @@ fun DSButton(
                 alpha(if (enabled) 1f else pressedAlpha)
                 background(
                     color = when (variant) {
-                        ButtonVariant.FILL -> colorSet.mainBackgroundColor
-                        ButtonVariant.WEAK -> colorSet.subBackgroundColor
+                        ButtonVariant.FILL -> colorSet.mainBackground
+                        ButtonVariant.WEAK -> colorSet.subBackground
                     },
                     shape = buttonStyle.shape
                 )
@@ -196,8 +196,8 @@ fun DSButton(
                     vertical = buttonStyle.verticalPadding,
                 ),
             color = when (variant) {
-                ButtonVariant.FILL -> colorSet.mainColor
-                ButtonVariant.WEAK -> colorSet.subColor
+                ButtonVariant.FILL -> colorSet.main
+                ButtonVariant.WEAK -> colorSet.sub
             },
             style = buttonStyle.textStyle
         )

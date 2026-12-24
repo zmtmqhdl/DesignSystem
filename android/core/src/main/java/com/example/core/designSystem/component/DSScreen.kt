@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.theme.DSTheme
-import com.example.core.designSystem.theme.scheme.BackgroundColorSet
+import com.example.core.designSystem.theme.set.BackgroundColorSet
 import com.example.core.util.extension.conditional
 
 sealed interface ScreenVariant {

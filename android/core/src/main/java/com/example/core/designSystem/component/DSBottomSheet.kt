@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.theme.DSTheme
-import com.example.core.designSystem.theme.scheme.ColorSet
+import com.example.core.designSystem.theme.set.ColorSet
 import kotlinx.coroutines.launch
 
 enum class BottomSheetVariant {
