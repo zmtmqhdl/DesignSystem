@@ -17,6 +17,7 @@ class ShapeScheme(
     val snackBar: Shape,
     val textField: Shape,
     val bottomSheet: Shape,
+    val dragHandle: Shape
 )
 
 val LocalShapes: ProvidableCompositionLocal<ShapeScheme> = staticCompositionLocalOf {
@@ -31,4 +32,5 @@ val shapeScheme = ShapeScheme(
     snackBar = ShapeToken.snackBar,
     textField = ShapeToken.textField,
     bottomSheet = ShapeToken.bottomSheet,
+    dragHandle = ShapeToken.dragHandle
 )

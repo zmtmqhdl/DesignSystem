@@ -24,4 +24,5 @@ object ShapeToken {
     val snackBar = RoundedCornerShape(DimensionToken.dimension8)
     val textField = RoundedCornerShape(DimensionToken.dimension16)
     val bottomSheet = RoundedCornerShape(DimensionToken.dimension28)
+    val dragHandle = RoundedCornerShape(DimensionToken.dimension28)
 }

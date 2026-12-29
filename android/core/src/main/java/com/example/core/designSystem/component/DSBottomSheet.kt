@@ -1,5 +1,6 @@
 package com.example.core.designSystem.component
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -45,12 +47,12 @@ fun DSBottomSheet(
     cancelText: String? = null,
     onCancelClick: (() -> Unit)? = null,
     cancelButtonColorSet: ColorSet = DSTheme.color.red,
-    shouldDismissOnBackPress: Boolean = false,
-    shouldDismissOnClickOutside: Boolean = false,
+    dismissOnBackPress: Boolean = false,
+    dismissOnClickOutside: Boolean = false,
 ) {
-    val shape = DSTheme.shape.bottomSheet
-    val navigationBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val shakeState = rememberShakeState()
     val scope = rememberCoroutineScope()
+    val navigationBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(
@@ -58,121 +60,134 @@ fun DSBottomSheet(
             SheetValue.Expanded
         )
     )
-    val dismissWithAction = { action: () -> Unit ->
+    val actionAfterDismiss = { action: () -> Unit ->
         scope.launch {
             sheetState.hide()
             action()
         }
     }
 
-    if (isVisible) {
-        ModalBottomSheet(
-            onDismissRequest = onDismissRequest,
-            sheetState = sheetState,
-            modifier = Modifier
-                .padding(horizontal = DSTheme.dimension.dimension8)
-                .padding(bottom = DSTheme.dimension.dimension8 + navigationBarPadding),
-            shape = shape,
-            dragHandle = {
-                Column {
-                    Spacer(Modifier.height(DSTheme.dimension.dimension12))
+    LaunchedEffect(isVisible) {
+        if (isVisible) sheetState.show() else sheetState.hide()
+    }
 
-                    Box(
-                        modifier = Modifier.size(width = 48.dp, height = 4.dp)
-                            .background(
-                                color = DSTheme.color.grey200,
-                                shape = RoundedCornerShape(DSTheme.dimension.dimension5)
-                            )
-                    )
-                }
-            },
-            contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
-            properties = ModalBottomSheetProperties(
-                shouldDismissOnBackPress = shouldDismissOnBackPress,
-                shouldDismissOnClickOutside = shouldDismissOnClickOutside
-            ),
-            containerColor = DSTheme.color.background.background,
+    ModalBottomSheet(
+        onDismissRequest = {},
+        sheetState = sheetState,
+        modifier = Modifier
+            .shake(shakeState)
+            .padding(horizontal = 8.dp)
+            .padding(bottom = 8.dp + navigationBarPadding),
+        shape = DSTheme.shape.bottomSheet,
+        dragHandle = {
+            Column {
+                Spacer(Modifier.height(12.dp))
+
+                Box(
+                    modifier = Modifier
+                        .width(48.dp)
+                        .height(4.dp)
+                        .background(
+                            color = DSTheme.color.grey200,
+                            shape = DSTheme.shape.dragHandle
+                        )
+                )
+            }
+        },
+        contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+        properties = ModalBottomSheetProperties(
+            shouldDismissOnBackPress = dismissOnBackPress,
+            shouldDismissOnClickOutside = dismissOnClickOutside
+        ),
+        containerColor = DSTheme.color.background.background,
+    ) {
+        BackHandler {
+            if (dismissOnBackPress) {
+                actionAfterDismiss(onDismissRequest)
+            } else {
+                shakeState.shake()
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(DSTheme.dimension.dimension16)
+                modifier = Modifier.padding(horizontal = 6.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = DSTheme.dimension.dimension6)
-                ) {
+                DSText(
+                    text = title,
+                    style = DSTheme.typography.typography4.bold,
+                )
+
+                description?.let {
+                    Spacer(Modifier.height(8.dp))
                     DSText(
-                        text = title,
-                        style = DSTheme.typography.typography4.bold,
+                        text = it,
+                        style = DSTheme.typography.typography6.medium,
+                        color = DSTheme.color.text.sub
                     )
-
-                    description?.let {
-                        Spacer(Modifier.height(DSTheme.dimension.dimension8))
-                        DSText(
-                            text = it,
-                            style = DSTheme.typography.typography6.medium,
-                            color = DSTheme.color.text.sub
-                        )
-                    }
-
-                    Spacer(Modifier.height(DSTheme.dimension.dimension20))
                 }
 
-                when (variant) {
-                    BottomSheetVariant.CTA -> {
+                Spacer(Modifier.height(20.dp))
+            }
+
+            when (variant) {
+                BottomSheetVariant.CTA -> {
+                    DSButton(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = confirmText,
+                        onClick = { actionAfterDismiss(onConfirmClick) },
+                        colorSet = DSTheme.color.blue
+                    )
+                }
+
+                BottomSheetVariant.DOUBLE_CTA -> {
+                    val stackButtons = (cancelText != null && cancelText.length > 7) || confirmText.length > 7
+
+                    if (stackButtons) {
                         DSButton(
-                            modifier = Modifier.fillMaxWidth(),
                             text = confirmText,
-                            onClick = { dismissWithAction(onConfirmClick) },
-                            colorSet = DSTheme.color.blue
+                            onClick = onConfirmClick,
+                            colorSet = DSTheme.color.blue,
+                            size = ButtonSize.LARGE,
+                            modifier = Modifier.fillMaxWidth()
                         )
-                    }
-
-                    BottomSheetVariant.DOUBLE_CTA -> {
-                        val stackButtons = (cancelText != null && cancelText.length > 7) || confirmText.length > 7
-
-                        if (stackButtons) {
+                        if (cancelText != null && onCancelClick != null) {
+                            Spacer(Modifier.height(8.dp))
                             DSButton(
-                                text = confirmText,
-                                onClick = onConfirmClick,
-                                colorSet = DSTheme.color.blue,
+                                text = cancelText,
+                                onClick = onCancelClick,
+                                colorSet = cancelButtonColorSet,
+                                variant = ButtonVariant.WEAK,
                                 size = ButtonSize.LARGE,
                                 modifier = Modifier.fillMaxWidth()
                             )
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             if (cancelText != null && onCancelClick != null) {
-                                Spacer(Modifier.height(DSTheme.dimension.dimension8))
                                 DSButton(
                                     text = cancelText,
                                     onClick = onCancelClick,
                                     colorSet = cancelButtonColorSet,
                                     variant = ButtonVariant.WEAK,
                                     size = ButtonSize.LARGE,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            }
-                        } else {
-                            Row(
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                if (cancelText != null && onCancelClick != null) {
-                                    DSButton(
-                                        text = cancelText,
-                                        onClick = onCancelClick,
-                                        colorSet = cancelButtonColorSet,
-                                        variant = ButtonVariant.WEAK,
-                                        size = ButtonSize.LARGE,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    Spacer(Modifier.width(DSTheme.dimension.dimension8))
-                                }
-                                DSButton(
-                                    text = confirmText,
-                                    onClick = onConfirmClick,
-                                    colorSet = DSTheme.color.blue,
-                                    size = ButtonSize.LARGE,
                                     modifier = Modifier.weight(1f)
                                 )
+                                Spacer(Modifier.width(8.dp))
                             }
+                            DSButton(
+                                text = confirmText,
+                                onClick = onConfirmClick,
+                                colorSet = DSTheme.color.blue,
+                                size = ButtonSize.LARGE,
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                 }

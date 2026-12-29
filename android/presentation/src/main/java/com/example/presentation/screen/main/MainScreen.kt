@@ -40,6 +40,10 @@ fun MainScreen(
     LaunchedEffect(Unit) {
         delay(2000.milliseconds)
         isVisible = true
+//        delay(2000.milliseconds)
+//        isVisible = false
+//        delay(2000.milliseconds)
+//        isVisible = true
     }
 
     DSBottomSheet(
@@ -51,6 +55,7 @@ fun MainScreen(
         cancelText = "no",
         onCancelClick = { isVisible = false },
         onDismissRequest = { isVisible = false },
+
     )
 
     DSScreen(

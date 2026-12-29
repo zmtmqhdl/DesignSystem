@@ -1,8 +1,6 @@
 package com.example.core.designSystem.component
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -13,22 +11,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.core.designSystem.core.DSPreview
 import com.example.core.designSystem.theme.DSTheme
 import com.example.core.designSystem.theme.set.ColorSet
-import kotlinx.coroutines.launch
 
 enum class DialogVariant {
     ALERT,
@@ -73,27 +67,7 @@ fun DSDialog(
     dismissOnBackPress: Boolean = false,
     dismissOnClickOutside: Boolean = false,
 ) {
-    val shape = DSTheme.shape.dialog
-    val scope = rememberCoroutineScope()
-    val shakeOffset = remember { Animatable(0f) }
-    val shakeAnimation = keyframes {
-        durationMillis = 350
-        0f at 0
-        (-3f) at 70
-        3f at 140
-        (-2f) at 210
-        1f at 280
-        0f at 350
-    }
-
-    val shakingDialog = {
-        scope.launch {
-            shakeOffset.animateTo(
-                targetValue = 0f,
-                animationSpec = shakeAnimation
-            )
-        }
-    }
+    val shakeState = rememberShakeState()
 
     if (isVisible) {
         Dialog(
@@ -107,7 +81,7 @@ fun DSDialog(
                 if (dismissOnBackPress) {
                     onDismissRequest()
                 } else {
-                    shakingDialog()
+                    shakeState.shake()
                 }
             }
 
@@ -121,7 +95,7 @@ fun DSDialog(
                             if (dismissOnClickOutside) {
                                 onDismissRequest()
                             } else {
-                                shakingDialog()
+                                shakeState.shake()
                             }
                         }
                     ),
@@ -129,12 +103,7 @@ fun DSDialog(
             ) {
                 Column(
                     modifier = Modifier
-                        .offset {
-                            IntOffset(
-                                x = shakeOffset.value.dp.roundToPx(),
-                                y = 0
-                            )
-                        }
+                        .shake(shakeState)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -142,12 +111,12 @@ fun DSDialog(
                         )
                         .background(
                             color = DSTheme.color.background.background,
-                            shape = shape
+                            shape = DSTheme.shape.dialog
                         )
-                        .padding(DSTheme.dimension.dimension16)
+                        .padding(16.dp)
                 ) {
                     Column(
-                        modifier = Modifier.padding(horizontal = DSTheme.dimension.dimension6)
+                        modifier = Modifier.padding(horizontal = 6.dp)
                     ) {
                         DSText(
                             text = title,
@@ -155,7 +124,7 @@ fun DSDialog(
                         )
 
                         description?.let {
-                            Spacer(Modifier.height(DSTheme.dimension.dimension8))
+                            Spacer(Modifier.height(8.dp))
 
                             DSText(
                                 text = it,
@@ -164,7 +133,7 @@ fun DSDialog(
                             )
                         }
 
-                        Spacer(Modifier.height(DSTheme.dimension.dimension20))
+                        Spacer(Modifier.height(20.dp))
                     }
 
                     when (variant) {
@@ -193,7 +162,7 @@ fun DSDialog(
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 if (cancelText != null && onCancelClick != null) {
-                                    Spacer(Modifier.height(DSTheme.dimension.dimension8))
+                                    Spacer(Modifier.height(8.dp))
                                     DSButton(
                                         text = cancelText,
                                         onClick = onCancelClick,
@@ -216,7 +185,7 @@ fun DSDialog(
                                             size = ButtonSize.LARGE,
                                             modifier = Modifier.weight(1f)
                                         )
-                                        Spacer(Modifier.width(DSTheme.dimension.dimension8))
+                                        Spacer(Modifier.width(8.dp))
                                     }
                                     DSButton(
                                         text = confirmText,
